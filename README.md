@@ -1,26 +1,26 @@
 # yanshee_rl
 
-Aprendizaje por refuerzo (RL) para el robot humanoide Yanshee de UBTECH, simulado en MuJoCo.
-El objetivo es entrenar políticas de locomoción y llevarlas al robot real, con un enfoque similar al de
+Reinforcement learning (RL) for UBTECH's Yanshee humanoid robot, simulated in MuJoCo.
+The goal is to train locomotion policies and deploy them on the real robot, following an approach similar to
 [microduck_rl](https://github.com/pollen-robotics/microduck_rl).
 
-## Estado actual
+## Current status
 
-| Parte | Estado |
+| Component | Status |
 |---|---|
-| Modelo de Yanshee en MuJoCo (17 servos, base flotante, IMU) | Hecho |
-| Simulador con movimientos predefinidos y control manual | Hecho |
-| Dependencias para entrenar (`requirements.txt`) | Hecho |
-| Entorno de RL y entrenamiento | Pendiente |
-| Medición de los servos reales | Pendiente |
-| Exportación a ONNX y prueba en el robot | Pendiente |
+| Yanshee model in MuJoCo (17 servos, floating base, IMU) | Done |
+| Simulator with predefined motions and manual control | Done |
+| Training dependencies (`requirements.txt`) | Done |
+| RL environment and training | To do |
+| Measurements of the real servos | To do |
+| ONNX export and tests on the robot | To do |
 
-El robot se mantiene de pie, hace sentadillas, saluda y se balancea con trayectorias fijas.
-**Todavía no camina**: no hay ninguna política entrenada.
+The robot can stand, squat, wave and sway by following fixed trajectories.
+**It does not walk yet**: no policy has been trained.
 
-## Instalación
+## Installation
 
-Requiere Python 3.12. Para entrenar hará falta una GPU NVIDIA con CUDA.
+Requires Python 3.12. Training will also need an NVIDIA GPU with CUDA.
 
 ```bash
 git clone https://github.com/CharlyCS/yanshee_rl.git
@@ -30,34 +30,34 @@ conda activate yanshee_rl
 pip install -r requirements.txt
 ```
 
-## Simular
+## Running the simulator
 
 ```bash
-python simulate/src/simulate.py                  # de pie
-python simulate/src/simulate.py --motion squat   # sentadillas
-python simulate/src/simulate.py --motion manual  # mover cada servo a mano
+python simulate/src/simulate.py                  # stand
+python simulate/src/simulate.py --motion squat   # squats
+python simulate/src/simulate.py --motion manual  # move each servo by hand
 ```
 
-Más opciones y detalles del modelo en [simulate/README.md](simulate/README.md).
+See [simulate/README.md](simulate/README.md) (in Spanish) for more options and details about the model.
 
-## Estructura
+## Project structure
 
 ```
 yanshee_rl/
-├── requirements.txt        dependencias
-├── simulate/               simulador y modelo de MuJoCo
-└── third/Yanshee_Fzarm/    URDF y mallas originales
+├── requirements.txt        dependencies
+├── simulate/               simulator and MuJoCo model
+└── third/Yanshee_Fzarm/    original URDF and meshes
 ```
 
-## Limitaciones conocidas
+## Known limitations
 
-- El par, la rigidez y la fricción de los servos son estimaciones, no medidas.
-- Los límites de giro de las piernas vienen del URDF y no están verificados en el robot.
-- Los signos de giro del modelo pueden no coincidir con los del robot real.
-- Las piernas no tienen giro de cadera (yaw), lo que dificultará girar al caminar.
-- No se conoce la frecuencia de control que admite el robot real.
+- Servo torque, stiffness and friction are estimates, not measurements.
+- The leg joint limits come from the URDF and have not been verified on the robot.
+- Joint sign conventions in the model may differ from those of the real robot.
+- The legs have no hip yaw joint, which will make turning while walking harder.
+- The control rate supported by the real robot is unknown.
 
-## Créditos
+## Credits
 
-El URDF y las mallas proceden de [shaoyiwork/Yanshee_Fzarm](https://github.com/shaoyiwork/Yanshee_Fzarm).
-Los cambios sobre el original se registran en [third/Yanshee_Fzarm/README.md](third/Yanshee_Fzarm/README.md).
+The URDF and meshes come from [shaoyiwork/Yanshee_Fzarm](https://github.com/shaoyiwork/Yanshee_Fzarm).
+Changes to the original are logged in [third/Yanshee_Fzarm/README.md](third/Yanshee_Fzarm/README.md) (in Spanish).
