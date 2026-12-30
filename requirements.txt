@@ -1,0 +1,31 @@
+# Requiere Python 3.12 y una GPU NVIDIA con CUDA
+# Instalar: uv venv --python 3.12 && uv pip install -r requirements.txt
+
+# Entornos de RL
+mjlab==1.3.0
+
+# Simulación en GPU
+mujoco==3.10.0
+mujoco-warp==3.8.1
+warp-lang==1.12.0
+
+# Entrenamiento (PPO)
+torch==2.9.1
+rsl-rl-lib==5.0.1
+
+# Exportar y ejecutar la política
+onnx==1.22.0
+onnxruntime==1.24.4
+onnxscript==0.5.7
+
+# Terrenos, mallas y gráficas
+scipy==1.18.0
+trimesh==4.11.1
+matplotlib==3.10.9
+
+# Seguimiento del entrenamiento (wandb sube datos a la nube; tensorboard es local)
+tensorboard==2.20.0
+wandb==0.24.0
+
+# Modelo de servos (BAM). Opcional al principio; no incluye aún los servos del Yanshee
+better-actuator-models @ git+https://github.com/Rhoban/bam.git@7aa9bb8c2d6d926fb60972e3de121893a3d7d6ec
