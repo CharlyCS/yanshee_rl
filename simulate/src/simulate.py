@@ -39,6 +39,14 @@ def wave(t: float) -> dict[str, float]:
         "head_yaw": 0.3 * raise_arm * math.sin(math.pi * t),
     }
 
+def wave_proto(t: float) -> dict[str, float]:
+    raise_arm = min(t, 1.0)
+    return {
+        "right_shoulder_roll": -0.4 * raise_arm,
+        "right_elbow": 0.5 * raise_arm * math.sin(2 * math.pi * t),
+        "head_yaw": 0.3 * raise_arm * math.sin(math.pi * t),
+    }
+
 
 def sway(t: float) -> dict[str, float]:
     lean = 0.08 * math.sin(2 * math.pi * 0.4 * t)
@@ -50,7 +58,7 @@ def sway(t: float) -> dict[str, float]:
 
 
 # Cada movimiento devuelve desplazamientos [rad] respecto a la postura "home".
-MOTIONS = {"stand": lambda t: {}, "squat": squat, "wave": wave, "sway": sway}
+MOTIONS = {"stand": lambda t: {}, "squat": squat, "wave": wave, "sway": sway, "wave_proto": wave_proto}
 
 
 class Simulation:
